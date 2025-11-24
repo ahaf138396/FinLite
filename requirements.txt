@@ -10,3 +10,6 @@ pytest
 httpx
 alembic
 pydantic
+pydantic-settings
+email-validator
+python-multipart
