@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+aiosqlite
+python-dotenv
+python-jose[cryptography]
+passlib[argon2]
+argon2-cffi==23.1.0
+pytest
+httpx
+alembic
+pydantic
+pydantic-settings
+email-validator
+python-multipart
