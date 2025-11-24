@@ -6,7 +6,7 @@ from passlib.context import CryptContext
 
 from app.core.config import settings
 
-pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 class TokenService:
@@ -46,8 +46,7 @@ token_service = TokenService()
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    salted = f"{plain_password}{settings.password_salt}"
-    return pwd_context.verify(salted, hashed_password)
+    return pwd_context.verify(plain_password, hashed_password)
 
 
 def get_password_hash(password: str) -> str:

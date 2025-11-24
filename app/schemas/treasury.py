@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
 
 class BankAccountCreate(BaseModel):
@@ -12,7 +12,8 @@ class BankAccountRead(BankAccountCreate):
     id: int
     balance: float
 
-    model_config = ConfigDict(from_attributes=True)
+    class Config:
+        orm_mode = True
 
 
 class ChequeCreate(BaseModel):
@@ -35,4 +36,5 @@ class PaymentRead(PaymentCreate):
     created_at: datetime
     cleared: bool
 
-    model_config = ConfigDict(from_attributes=True)
+    class Config:
+        orm_mode = True

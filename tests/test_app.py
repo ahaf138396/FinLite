@@ -13,9 +13,6 @@ def setup_db():
     # initialize tables
     import asyncio
 
-    if os.path.exists("./test.db"):
-        os.remove("./test.db")
-
     asyncio.get_event_loop().run_until_complete(init_models())
     yield
 

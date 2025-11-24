@@ -1,7 +1,6 @@
 import asyncio
 import logging
 import time
-from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from typing import Callable
 
@@ -23,14 +22,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("finlite")
 
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    await init_models()
-    yield
-
-
-app = FastAPI(title=settings.app_name, lifespan=lifespan)
+app = FastAPI(title=settings.app_name)
 
 allowed_origins = settings.cors_origins.split(",") if settings.cors_origins else ["*"]
 app.add_middleware(
@@ -135,6 +127,11 @@ async def ensure_default_fiscal_year():
             )
             session.add(fy)
             await session.commit()
+
+
+@app.on_event("startup")
+async def on_startup():
+    await init_models()
 
 
 @app.get("/")
