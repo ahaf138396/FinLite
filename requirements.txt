@@ -6,12 +6,16 @@ aiosqlite
 python-dotenv
 python-jose[cryptography]
 passlib[argon2]
-argon2-cffi==23.1.0
 passlib[bcrypt]
 pytest
 httpx
 alembic
 pydantic
+pydantic[email]
+pydantic_settings
+python-multipart
 pydantic-settings
 email-validator
 python-multipart
+argon2_cffi
+passlib[argon2]

@@ -76,11 +76,9 @@ class TokenService:
 token_service = TokenService()
 
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    salted = f"{plain_password}{settings.password_salt}"
-    return pwd_context.verify(salted, hashed_password)
-
-
 def get_password_hash(password: str) -> str:
-    salted = f"{password}{settings.password_salt}"
-    return pwd_context.hash(salted)
+    return pwd_context.hash(password)
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
+
