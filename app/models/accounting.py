@@ -34,8 +34,8 @@ class Account(Base):
     parent_id = Column(Integer, ForeignKey("accounts.id"), nullable=True)
     type = Column(String, nullable=False)
 
-    parent = relationship("Account", remote_side=[id], back_populates="children")
-    children = relationship("Account", back_populates="parent", cascade="all, delete-orphan")
+    parent = relationship("Account", remote_side=[id])
+    children = relationship("Account")
     lines = relationship("JournalLine", back_populates="account")
 
 
