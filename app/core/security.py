@@ -3,10 +3,11 @@ from typing import Optional
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
+from passlib.exc import MissingBackendError
 
 from app.core.config import settings
 
-SUPPORTED_SCHEMES = {"argon2", "argon2id"}
+SUPPORTED_SCHEMES = ("argon2", "argon2id")
 
 
 def _build_pwd_context() -> CryptContext:
@@ -16,7 +17,24 @@ def _build_pwd_context() -> CryptContext:
         raise ValueError(
             f"Unsupported password hash scheme '{scheme}'. Allowed schemes: {', '.join(sorted(SUPPORTED_SCHEMES))}"
         )
-    return CryptContext(schemes=[scheme], deprecated="auto")
+
+    # Include both argon2 variants for verification so instances hashed with
+    # either argon2 or argon2id decode correctly across platforms, while still
+    # enforcing the configured scheme for new hashes via the `default` setting.
+    schemes = [scheme] + [alt for alt in SUPPORTED_SCHEMES if alt != scheme]
+    try:
+        return CryptContext(schemes=schemes, default=scheme, deprecated="auto")
+    except MissingBackendError as exc:
+        # Provide a clearer guidance to install the argon2 backend instead of
+        # silently falling back to bcrypt.
+        raise ValueError(
+            "Argon2 backend is not installed. Please install 'passlib[argon2]' or 'argon2-cffi'."
+        ) from exc
+    except Exception:
+        # Some platforms may not have all argon2 variants available; fall back
+        # to the explicitly configured scheme while keeping the fail-fast
+        # behavior for anything outside the allowed set.
+        return CryptContext(schemes=[scheme], default=scheme, deprecated="auto")
 
 
 pwd_context = _build_pwd_context()
