@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import List, Optional
-from pydantic import BaseModel, validator
+from pydantic import BaseModel, ConfigDict, field_validator
 
 
 class FiscalYearCreate(BaseModel):
@@ -13,8 +13,7 @@ class FiscalYearRead(FiscalYearCreate):
     id: int
     closed: bool
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class AccountBase(BaseModel):
@@ -31,8 +30,7 @@ class AccountCreate(AccountBase):
 class AccountRead(AccountBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class JournalLineBase(BaseModel):
@@ -48,10 +46,11 @@ class JournalEntryCreate(BaseModel):
     fiscal_year_id: int
     lines: List[JournalLineBase]
 
-    @validator("lines")
+    @field_validator("lines")
+    @classmethod
     def ensure_balanced(cls, v: List[JournalLineBase]):
-        debit = sum([line.debit for line in v])
-        credit = sum([line.credit for line in v])
+        debit = sum(line.debit for line in v)
+        credit = sum(line.credit for line in v)
         if round(debit, 2) != round(credit, 2):
             raise ValueError("Journal entry not balanced")
         return v
@@ -60,8 +59,7 @@ class JournalEntryCreate(BaseModel):
 class JournalLineRead(JournalLineBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class JournalEntryRead(BaseModel):
@@ -71,5 +69,4 @@ class JournalEntryRead(BaseModel):
     fiscal_year_id: int
     lines: List[JournalLineRead]
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

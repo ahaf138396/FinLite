@@ -13,6 +13,9 @@ def setup_db():
     # initialize tables
     import asyncio
 
+    if os.path.exists("./test.db"):
+        os.remove("./test.db")
+
     asyncio.get_event_loop().run_until_complete(init_models())
     yield
 
@@ -42,3 +45,20 @@ def test_signup_and_login():
     assert "access_token" in tokens
     res = client.get("/auth/me", headers={"Authorization": f"Bearer {tokens['access_token']}"})
     assert res.status_code == 200
+
+
+def test_long_password_round_trip():
+    long_password = "p" * 150
+    payload = {
+        "email": "longpass@example.com",
+        "full_name": "Long Password",
+        "role": "admin",
+        "password": long_password,
+    }
+    res = client.post("/auth/signup", json=payload)
+    assert res.status_code == 200
+
+    res = client.post("/auth/login", data={"username": payload["email"], "password": long_password})
+    assert res.status_code == 200
+    tokens = res.json()
+    assert "access_token" in tokens

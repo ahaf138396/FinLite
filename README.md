@@ -30,6 +30,9 @@ Key variables (see `.env.example`):
 - `DATABASE_URL` PostgreSQL URI (asyncpg driver)
 - `JWT_SECRET_KEY` / `JWT_REFRESH_SECRET_KEY`
 - `ACCESS_TOKEN_EXPIRE_MINUTES` / `REFRESH_TOKEN_EXPIRE_MINUTES`
+- `PASSWORD_SALT` / `PASSWORD_HASH_SCHEME` (defaults to argon2)
+
+Password hashing is limited to Argon2 variants for safety. If `PASSWORD_HASH_SCHEME` is set to anything else, the application will abort during startup to prevent falling back to weaker algorithms like bcrypt.
 - `RATE_LIMIT_PER_MINUTE`, `CORS_ORIGINS`, `DEFAULT_VAT_PERCENT`
 
 ## Testing

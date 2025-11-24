@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class SystemSettingCreate(BaseModel):
@@ -10,8 +10,7 @@ class SystemSettingCreate(BaseModel):
 class SystemSettingRead(SystemSettingCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class AuditLogRead(BaseModel):
@@ -22,5 +21,4 @@ class AuditLogRead(BaseModel):
     timestamp: datetime
     details: str | None = None
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

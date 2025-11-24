@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class EmployeeCreate(BaseModel):
@@ -13,8 +13,7 @@ class EmployeeCreate(BaseModel):
 class EmployeeRead(EmployeeCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class PayrollRecordCreate(BaseModel):
@@ -36,5 +35,4 @@ class PayrollRecordRead(BaseModel):
     net_pay: float
     generated_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

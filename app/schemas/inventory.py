@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class ProductCreate(BaseModel):
@@ -12,8 +12,7 @@ class ProductCreate(BaseModel):
 class ProductRead(ProductCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class WarehouseCreate(BaseModel):
@@ -24,8 +23,7 @@ class WarehouseCreate(BaseModel):
 class WarehouseRead(WarehouseCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class StockMovementCreate(BaseModel):
@@ -40,5 +38,4 @@ class StockMovementRead(StockMovementCreate):
     id: int
     created_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

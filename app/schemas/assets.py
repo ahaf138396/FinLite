@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class AssetCreate(BaseModel):
@@ -12,8 +12,7 @@ class AssetCreate(BaseModel):
 class AssetRead(AssetCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class DepreciationScheduleRead(BaseModel):
@@ -23,5 +22,4 @@ class DepreciationScheduleRead(BaseModel):
     amount: float
     posted: str
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

@@ -6,7 +6,20 @@ from passlib.context import CryptContext
 
 from app.core.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+SUPPORTED_SCHEMES = {"argon2", "argon2id"}
+
+
+def _build_pwd_context() -> CryptContext:
+    scheme = settings.password_hash_scheme.lower()
+    if scheme not in SUPPORTED_SCHEMES:
+        # Fail fast with a clear error rather than silently falling back to bcrypt
+        raise ValueError(
+            f"Unsupported password hash scheme '{scheme}'. Allowed schemes: {', '.join(sorted(SUPPORTED_SCHEMES))}"
+        )
+    return CryptContext(schemes=[scheme], deprecated="auto")
+
+
+pwd_context = _build_pwd_context()
 
 
 class TokenService:
@@ -46,7 +59,8 @@ token_service = TokenService()
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    salted = f"{plain_password}{settings.password_salt}"
+    return pwd_context.verify(salted, hashed_password)
 
 
 def get_password_hash(password: str) -> str:

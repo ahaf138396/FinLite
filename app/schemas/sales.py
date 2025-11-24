@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import List, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class CustomerCreate(BaseModel):
@@ -12,8 +12,7 @@ class CustomerCreate(BaseModel):
 class CustomerRead(CustomerCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class InvoiceLineCreate(BaseModel):
@@ -45,5 +44,4 @@ class InvoiceRead(BaseModel):
     discount: float
     lines: List[InvoiceLineCreate]
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

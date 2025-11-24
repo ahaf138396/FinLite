@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class SupplierCreate(BaseModel):
@@ -10,8 +10,7 @@ class SupplierCreate(BaseModel):
 class SupplierRead(SupplierCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ExpenseCategoryCreate(BaseModel):
@@ -21,5 +20,4 @@ class ExpenseCategoryCreate(BaseModel):
 class ExpenseCategoryRead(ExpenseCategoryCreate):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
